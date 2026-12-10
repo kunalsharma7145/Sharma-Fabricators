@@ -32,7 +32,7 @@ footer{background:var(--navy);color:#b9c4d4;text-align:center;padding:24px 16px 
 .contractor-details{display:flex;flex-direction:column;gap:3px;margin:14px 0}.contractor-details b{color:var(--navy);font-size:1.05rem}.contractor-details a{text-decoration:none}
 .section-heading{text-align:center;max-width:650px;margin:0 auto 28px}.section-heading h2{margin:5px 0 8px}.section-heading p{color:#647084;margin:0}
 .project-gallery{padding-top:44px}.gallery-category{margin:0 0 34px}.gallery-category h3{border-left:4px solid var(--accent);padding-left:12px;margin-bottom:14px}
-.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.gallery-card{position:relative;border-radius:12px;overflow:hidden;background:var(--navy);box-shadow:0 8px 22px rgba(11,37,69,.12)}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.gallery-card{position:relative;border-radius:12px;overflow:hidden;background:var(--navy);box-shadow:0 8px 22px rgba(11,37,69,.12)}.gallery-card>a{display:block;cursor:zoom-in}.gallery-card>a:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
 .gallery-card img{width:100%;height:220px;object-fit:cover}.gallery-card span{display:block;padding:12px 14px;color:#fff;font-weight:700}
 @media(max-width:700px){.gallery-grid{grid-template-columns:1fr}.gallery-card img{height:230px}}
 body{background:#f6f8fb}.bar{min-height:78px}header{box-shadow:0 4px 18px rgba(11,37,69,.16)}
