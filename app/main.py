@@ -70,6 +70,21 @@ SERVICES = [
  ("Structural Glazing & ACP","Shopfront makeovers and cladding with structural glazing and ACP boards."),
  ("Louvers","Fixed and adjustable louvers for ventilation, privacy and a modern facade."),
  ("Glass Work","Toughened, frosted and tinted glass for doors, railings, cabins and shopfronts.")]
+SERVICE_IMAGES = {
+    "uPVC": "/static/img/UPVC.webp",
+    "Aluminium": "/static/img/Aluminium.webp",
+    "Structural Glazing & ACP": "/static/img/Structural Glazing & ACP.jpeg",
+    "Louvers": "/static/img/Louvers.jpeg",
+    "Glass Work": "/static/img/Glass Work 1.webp",
+}
+PROJECT_IMAGES = {
+    "Shopfront Glazing": "/static/img/Shopfront Glazing.jpeg",
+    "uPVC Home Windows": "/static/img/uPVC Home Windows.jpeg",
+    "Office Aluminium Partition": "/static/img/Office Aluminium Partition.webp",
+    "ACP Facade": "/static/img/Structural Glazing & ACP.jpeg",
+    "Louver Wall": "/static/img/Louvers.jpeg",
+    "Glass Cabin": "/static/img/Glass Work 1.webp",
+}
 FILTERS = ["uPVC","Aluminium","Structural Glazing","Louvers","Glass Work"]
 
 def hash_pw(p): return bcrypt.hashpw(p.encode(), bcrypt.gensalt()).decode()
@@ -89,11 +104,12 @@ def seed():
         for p, m, r in RATES: db.add(Rate(product=p, material=m, rate=r))
         for n, e in GLASS: db.add(Glass(name=n, extra=e))
     if not db.query(Project).count():
-        for i, (t, s) in enumerate([("Shopfront Glazing","Structural Glazing"),("uPVC Home Windows","uPVC"),
+        for t, s in [("Shopfront Glazing","Structural Glazing"),("uPVC Home Windows","uPVC"),
                 ("Office Aluminium Partition","Aluminium"),("ACP Facade","Structural Glazing"),
-                ("Louver Wall","Louvers"),("Glass Cabin","Glass Work")]):
+                ("Louver Wall","Louvers"),("Glass Cabin","Glass Work")]:
+            img = PROJECT_IMAGES[t]
             db.add(Project(title=t, service=s, description="Sample project - replace from Admin panel.",
-                           image="/static/img/demo.jpg", after="/static/img/demo.jpg"))
+                           image=img, after=img))
     for rate in db.query(Rate):
         if rate.product:
             rate.product = rate.product.replace("UPVC", "uPVC")
@@ -106,6 +122,12 @@ def seed():
             project.service = project.service.replace("UPVC", "uPVC")
         if project.description:
             project.description = project.description.replace("UPVC", "uPVC")
+        default_image = PROJECT_IMAGES.get(project.title)
+        if default_image:
+            if project.image == "/static/img/demo.jpg":
+                project.image = default_image
+            if project.after == "/static/img/demo.jpg":
+                project.after = default_image
     for doc in db.query(Doc).filter(Doc.items.like("%UPVC%")):
         doc.items = doc.items.replace("UPVC", "uPVC")
     db.commit(); db.close()
@@ -123,7 +145,7 @@ def get_db():
 
 def settings(db): return {s.key: s.value for s in db.query(Setting)}
 def page(request, name, db, **ctx):
-    ctx.update(s=settings(db), phone=PHONE, services=SERVICES)
+    ctx.update(s=settings(db), phone=PHONE, services=SERVICES, service_images=SERVICE_IMAGES)
     return templates.TemplateResponse(request, name, ctx)
 def need_user(request: Request, db=Depends(get_db)):
     u = db.get(User, request.session.get("uid") or 0)

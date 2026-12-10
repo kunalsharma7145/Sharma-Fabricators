@@ -12,7 +12,7 @@
 <a class="btn sm" href="/contact">Contact Us</a></div>
 </section>
 <h2>Our Services</h2><div class="grid">
-{% for n,d in services[:3] %}<div class="card"><img src="/static/img/demo.jpg" alt="{{ n }}" loading="lazy"><h3>{{ n }}</h3><p>{{ d }}</p></div>{% endfor %}</div>
+{% for n,d in services[:3] %}<div class="card"><img src="{{ service_images[n] }}" alt="{{ n }}" loading="lazy"><h3>{{ n }}</h3><p>{{ d }}</p></div>{% endfor %}</div>
 <p><a href="/services">See all services &rarr;</a></p>
 <h2>Featured Projects</h2><div class="grid">{% for p in projects %}<div class="card"><img src="{{ p.image }}" alt="{{ p.title }}" loading="lazy"><b>{{ p.title }}</b><br><span class="sub">{{ p.service }}</span></div>{% endfor %}</div>
 <h2>Why Choose Us</h2><div class="grid">

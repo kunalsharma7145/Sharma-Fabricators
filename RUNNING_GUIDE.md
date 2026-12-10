@@ -35,7 +35,8 @@ Employee: create quotations and GST bills only, see only their own documents, no
 Create new users in Admin > Users, then delete the default ones.
 
 ## 3. Your photos
-- `static/img/demo.jpg` is the placeholder used everywhere. Replace it with a real photo (same file name) to change the hero, service cards and about page at once.
+- Service cards use the matching named photos in `static/img/` (for example `UPVC.webp`, `Aluminium.webp`, and `Louvers.jpeg`); the Projects gallery uses the matching project photos.
+- `static/img/demo.jpg` remains a fallback for projects created without an uploaded image.
 - Project photos: Admin > Projects > upload.
 
 ## 4. First things to edit

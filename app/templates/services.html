@@ -1,2 +1,2 @@
 {% extends "base.html" %}{% block title %}Services | {{ s.business_name }}{% endblock %}{% block body %}<div class="wrap"><h2>Our Services</h2>
-{% for n,d in services %}<div class="card" style="margin-bottom:16px"><div class="grid"><img src="/static/img/demo.jpg" alt="{{ n }}" loading="lazy"><div><h3>{{ n }}</h3><p>{{ d }}</p><a class="btn sm" href="/quote">Get quote</a></div></div></div>{% endfor %}</div>{% endblock %}
+{% for n,d in services %}<div class="card" style="margin-bottom:16px"><div class="grid"><img src="{{ service_images[n] }}" alt="{{ n }}" loading="lazy"><div><h3>{{ n }}</h3><p>{{ d }}</p><a class="btn sm" href="/quote">Get quote</a></div></div></div>{% endfor %}</div>{% endblock %}
