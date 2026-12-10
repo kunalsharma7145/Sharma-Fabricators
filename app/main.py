@@ -12,6 +12,14 @@ from sqlalchemy.orm import sessionmaker, declarative_base
 BASE = Path(__file__).resolve().parent
 ROOT = BASE.parent
 DB_URL = os.getenv("DATABASE_URL", f"sqlite:///{ROOT}/sharma.db")
+PRODUCTION = os.getenv("ENVIRONMENT", "").lower() == "production"
+if PRODUCTION:
+    missing = [key for key in ("SECRET_KEY", "ADMIN_PASSWORD", "EMPLOYEE_PASSWORD")
+               if not os.getenv(key)]
+    if missing:
+        raise RuntimeError(f"Missing required production environment variables: {', '.join(missing)}")
+ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "admin123")
+EMPLOYEE_PASSWORD = os.getenv("EMPLOYEE_PASSWORD", "staff123")
 engine = create_engine(DB_URL, pool_pre_ping=True,
                        connect_args={"check_same_thread": False} if DB_URL.startswith("sqlite") else {})
 SessionLocal = sessionmaker(bind=engine)
@@ -75,8 +83,8 @@ def seed():
     if address_setting and address_setting.value == "Near Teachers Colony, Baramuri, Dhanbad, Jharkhand":
         address_setting.value = DEFAULTS["address"]
     if not db.query(User).count():
-        db.add(User(username="admin", pw=hash_pw("admin123"), role="admin"))
-        db.add(User(username="staff", pw=hash_pw("staff123"), role="employee"))
+        db.add(User(username="admin", pw=hash_pw(ADMIN_PASSWORD), role="admin"))
+        db.add(User(username="staff", pw=hash_pw(EMPLOYEE_PASSWORD), role="employee"))
     if not db.query(Rate).count():
         for p, m, r in RATES: db.add(Rate(product=p, material=m, rate=r))
         for n, e in GLASS: db.add(Glass(name=n, extra=e))

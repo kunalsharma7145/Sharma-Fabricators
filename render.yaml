@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: sharma-fabricators
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: EMPLOYEE_PASSWORD
+        sync: false

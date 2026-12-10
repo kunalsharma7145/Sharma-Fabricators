@@ -56,13 +56,20 @@ docker compose up -d --build
 ```
 Site on port 8000 with MySQL. Put Caddy or Nginx in front for HTTPS on your domain. Change the passwords in `docker-compose.yml`.
 
-## 7. Notes
+## 7. Deploy on Render
+1. In Render, choose **New > Blueprint** and connect this GitHub repository.
+2. Set strong, unique values for `ADMIN_PASSWORD` and `EMPLOYEE_PASSWORD` when prompted. Render generates `SECRET_KEY`.
+3. Deploy the `sharma-fabricators` web service. Render provides its public URL when the health check passes.
+
+The free/demo service uses SQLite on ephemeral storage; its data can reset after a restart or redeploy. Do not use it for real customer or billing records without configuring durable storage and backups. Production startup refuses to run unless its secret key and initial account passwords are configured.
+
+## 8. Notes
 - Bill numbers: `SF/26-27/0001` (financial year, sequential). Quotations: `SFQ/...`.
 - Prices are always recalculated on the server from the rate table.
 - GST: CGST + SGST split by default; tick "Other state" for IGST. PDF opens from any document page.
 - Width/height are entered in feet; rate is per sq ft.
 
-## 8. Folder map
+## 9. Folder map
 ```
 app/main.py        backend, database, billing, PDF
 app/templates/     all pages
