@@ -58,8 +58,8 @@ Site on port 8000 with MySQL. Put Caddy or Nginx in front for HTTPS on your doma
 
 ## 7. Deploy on Render
 1. In Render, choose **New > Blueprint** and connect this GitHub repository.
-2. Set strong, unique values for `ADMIN_PASSWORD` and `EMPLOYEE_PASSWORD` when prompted. Render generates `SECRET_KEY`.
-3. Deploy the `sharma-fabricators` web service. Render provides its public URL when the health check passes.
+2. Deploy the `sharma-fabricators` web service. Render generates `SECRET_KEY` and unique initial account passwords.
+3. Retrieve the generated `ADMIN_PASSWORD` from the service's Environment settings to log in as `admin`; retrieve `EMPLOYEE_PASSWORD` for `staff`. Keep them private and rotate them after first login.
 
 The free/demo service uses SQLite on ephemeral storage; its data can reset after a restart or redeploy. Do not use it for real customer or billing records without configuring durable storage and backups. Production startup refuses to run unless its secret key and initial account passwords are configured.
 
