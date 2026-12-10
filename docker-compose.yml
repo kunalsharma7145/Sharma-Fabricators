@@ -1,0 +1,14 @@
+services:
+  db:
+    image: mysql:8
+    environment: {MYSQL_DATABASE: sharma, MYSQL_USER: sharma, MYSQL_PASSWORD: password, MYSQL_ROOT_PASSWORD: rootpass}
+    volumes: [dbdata:/var/lib/mysql]
+  web:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      DATABASE_URL: mysql+pymysql://sharma:password@db:3306/sharma
+      SECRET_KEY: change-me
+    depends_on: [db]
+    restart: always
+volumes: {dbdata: {}}

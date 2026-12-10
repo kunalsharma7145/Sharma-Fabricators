@@ -1,0 +1,9 @@
+{% extends "pbase.html" %}{% block body %}<div class="wrap"><h2>{{ 'Tax Invoice' if d.doc_type=='BILL' else 'Quotation' }} {{ d.number }}</h2>
+<p><b>{{ d.customer }}</b><br>{{ d.address }} {{ d.phone }} {{ d.gstin }}</p>
+<div class="scroll"><table><tr><th>Item</th><th>W</th><th>H</th><th>Qty</th><th>Area</th><th>Rate</th><th>Amount</th></tr>
+{% for i in items %}<tr><td>{{ i.desc }}</td><td>{{ i.w }}</td><td>{{ i.h }}</td><td>{{ i.qty }}</td><td>{{ i.area }}</td><td>{{ i.rate }}</td><td>{{ '%.2f'|format(i.amount) }}</td></tr>{% endfor %}</table></div>
+<p>Subtotal {{ '%.2f'|format(d.subtotal) }} &middot; Discount -{{ '%.2f'|format(d.disc_amt) }}<br>
+{% if d.inter %}IGST {{ '%.2f'|format(d.igst) }}{% else %}CGST {{ '%.2f'|format(d.cgst) }} &middot; SGST {{ '%.2f'|format(d.sgst) }}{% endif %}</p>
+<h3>Total: Rs. {{ '%.2f'|format(d.total) }}</h3><p class="sub">{{ inwords }}</p>
+<a class="btn" href="/panel/doc/{{ d.id }}/pdf" target="_blank">Open / Print PDF</a>
+{% if user.role=='admin' %}<form method="post" action="/panel/doc/{{ d.id }}/delete" style="display:inline" onsubmit="return confirm('Delete this record?')"><button class="danger">Delete</button></form>{% endif %}</div>{% endblock %}

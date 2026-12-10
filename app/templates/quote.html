@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}Instant Quotation | {{ s.business_name }}{% endblock %}{% block body %}<div class="wrap" style="max-width:700px"><h2>Instant Quotation Estimate</h2>
+<p class="sub">Choose your product and size. Prices are approximate and exclude GST.</p>
+<label>Product</label><select id="p"></select><label>Material</label><select id="m"></select><label>Glass type</label><select id="g"></select>
+<div class="row"><div><label>Width (ft)</label><input id="w" type="number" min="0" step="0.1" value="4"></div><div><label>Height (ft)</label><input id="h" type="number" min="0" step="0.1" value="4"></div><div><label>Quantity</label><input id="q" type="number" min="1" value="1"></div></div>
+<div class="est">Estimated price<br><b id="out">0</b><br><small id="det"></small></div><br>
+<a class="btn" id="wa" target="_blank">Send on WhatsApp</a> <a class="btn grey" id="fm">Send via Form</a></div>
+<script>
+const R={{ rates|tojson }},G={{ glass|tojson }},$=i=>document.getElementById(i),PH="{{ phone }}";
+$('p').innerHTML=[...new Set(R.map(r=>r[0]))].map(x=>`<option>${x}</option>`).join('');
+$('g').innerHTML=G.map(x=>`<option>${x[0]}</option>`).join('');
+function mats(){const available=R.filter(r=>r[0]==$('p').value).sort((a,b)=>(b[1]==='uPVC')-(a[1]==='uPVC'));$('m').innerHTML=available.map(r=>`<option>${r[1]}</option>`).join('');calc()}
+function calc(){const r=R.find(r=>r[0]==$('p').value&&r[1]==$('m').value),g=G.find(x=>x[0]==$('g').value);if(!r)return;
+const a=Math.max($('w').value,0)*Math.max($('h').value,0)*Math.max($('q').value,1),rate=r[2]+(g?g[1]:0),t=Math.round(a*rate);
+$('out').textContent='Rs. '+t.toLocaleString('en-IN');$('det').textContent=a.toFixed(1)+' sq ft x Rs. '+rate+'/sq ft';
+const msg=`Hello, I want a quote.\nProduct: ${$('p').value} (${$('m').value})\nGlass: ${$('g').value}\nSize: ${$('w').value}ft x ${$('h').value}ft, Qty ${$('q').value}\nEstimate: Rs. ${t}`;
+$('wa').href='https://wa.me/91'+PH+'?text='+encodeURIComponent(msg);$('fm').href='/contact?msg='+encodeURIComponent(msg)}
+$('p').onchange=mats;['m','g','w','h','q'].forEach(i=>$(i).oninput=calc);mats();
+</script>{% endblock %}

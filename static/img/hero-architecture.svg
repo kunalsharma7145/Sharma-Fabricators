@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 850" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#081b32"/>
+      <stop offset=".58" stop-color="#123a5a"/>
+      <stop offset="1" stop-color="#346d82"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#79b8c5" stop-opacity=".7"/>
+      <stop offset=".45" stop-color="#245b78" stop-opacity=".92"/>
+      <stop offset="1" stop-color="#102c49"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#e7a45d" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#e7a45d" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="panes" width="118" height="106" patternUnits="userSpaceOnUse">
+      <rect x="8" y="8" width="99" height="86" rx="2" fill="#8fc7d0" fill-opacity=".12"/>
+      <path d="M58 8v86M8 52h99" stroke="#b7e0e2" stroke-opacity=".25" stroke-width="2"/>
+      <path d="M14 14h38" stroke="#fff" stroke-opacity=".17" stroke-width="3"/>
+    </pattern>
+    <clipPath id="facade">
+      <path d="M795 170 1600 0v850H620z"/>
+    </clipPath>
+  </defs>
+  <rect width="1600" height="850" fill="url(#sky)"/>
+  <circle cx="1120" cy="320" r="420" fill="url(#glow)"/>
+  <path d="M795 170 1600 0v850H620z" fill="url(#glass)"/>
+  <g clip-path="url(#facade)">
+    <rect x="600" width="1000" height="850" fill="url(#panes)"/>
+    <path d="M790 0 640 850M1030 0 960 850M1280 0 1280 850M1500 0 1590 850" stroke="#d3ece9" stroke-opacity=".2" stroke-width="3"/>
+    <path d="M650 280h950M620 500h980M590 710h1010" stroke="#d3ece9" stroke-opacity=".24" stroke-width="3"/>
+  </g>
+  <path d="M0 700 650 590 900 850H0z" fill="#08182b" fill-opacity=".62"/>
+  <path d="M0 701 650 590" stroke="#e9a15a" stroke-opacity=".8" stroke-width="3"/>
+  <path d="M675 0h130L630 850H500z" fill="#fff" fill-opacity=".035"/>
+  <path d="M0 0h640v850H0z" fill="#07172c" fill-opacity=".22"/>
+</svg>

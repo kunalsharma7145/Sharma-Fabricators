@@ -1,0 +1,71 @@
+# Sharma Fabricators Website - Running Guide
+
+Python (FastAPI) + Jinja pages + SQLite by default (MySQL optional). Needs **Python 3.10+**.
+
+## 1. Run locally (virtual env)
+
+**Linux / macOS**
+```
+./setup.sh      # creates venv, installs packages, makes .env
+./run.sh        # starts the site
+```
+**Windows**
+```
+setup.bat
+run.bat
+```
+**Manual steps (any OS)**
+```
+python -m venv venv
+source venv/bin/activate        # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env            # Windows: copy .env.example .env
+python run.py
+```
+Open **http://localhost:8000**. The database and starter data are created automatically on first start.
+
+## 2. Logins (CHANGE THESE IMMEDIATELY)
+| Role | Username | Password |
+|---|---|---|
+| Admin | admin | admin123 |
+| Employee | staff | staff123 |
+
+Go to http://localhost:8000/login. Admin: Rates, Settings (GST no, address, GST %, discount), Projects, Enquiries, Users, reports on dashboard.
+Employee: create quotations and GST bills only, see only their own documents, no rates/users/reports/delete.
+Create new users in Admin > Users, then delete the default ones.
+
+## 3. Your photos
+- `static/img/demo.jpg` is the placeholder used everywhere. Replace it with a real photo (same file name) to change the hero, service cards and about page at once.
+- Project photos: Admin > Projects > upload.
+
+## 4. First things to edit
+1. Admin > Settings: real GST number, address, GST %.
+2. Admin > Rates: your father's final rates (current ones are placeholders).
+3. `.env`: set `BUSINESS_PHONE` (currently 9508777145) and a long random `SECRET_KEY`.
+
+## 5. Using MySQL
+Create a database, then in `.env`:
+```
+DATABASE_URL=mysql+pymysql://user:password@127.0.0.1:3306/sharma
+```
+Restart. Tables are created automatically.
+
+## 6. Docker (server)
+```
+docker compose up -d --build
+```
+Site on port 8000 with MySQL. Put Caddy or Nginx in front for HTTPS on your domain. Change the passwords in `docker-compose.yml`.
+
+## 7. Notes
+- Bill numbers: `SF/26-27/0001` (financial year, sequential). Quotations: `SFQ/...`.
+- Prices are always recalculated on the server from the rate table.
+- GST: CGST + SGST split by default; tick "Other state" for IGST. PDF opens from any document page.
+- Width/height are entered in feet; rate is per sq ft.
+
+## 8. Folder map
+```
+app/main.py        backend, database, billing, PDF
+app/templates/     all pages
+static/            css, images (demo.jpg), uploads
+run.py, setup.*, run.*   venv helpers
+```

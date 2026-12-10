@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% block body %}
+<section class="hero hero-home"><div class="hero-content"><div class="hero-brand"><img src="/static/img/baydee-logo.svg?v=20261210e" alt="Baydee uPVC Profiles"><small>uPVC profile material reference: Sharma Fabricators</small></div>
+<div class="hero-main"><div class="hero-copy"><h1>uPVC Windows, Doors and Facades, Crafted in Dhanbad</h1>
+<p>uPVC, Aluminium, glazing, louvers and glass work for homes, shops and builders across Jharkhand.</p></div>
+<div class="hero-actions"><a class="btn" href="/quote">Get Instant Quote</a><a class="btn alt" href="tel:+91{{ phone }}">Call Now</a></div></div></div></section>
+<div class="wrap">
+<section class="contractor-section">
+<div class="contractor-photo"><img src="/static/img/photo.png" alt="Sharma Fabricators contractor"></div>
+<div class="contractor-copy"><span class="eyebrow">Meet Our Contractor</span><h2>Professional fabrication by Mr. Sandeep Sharma</h2>
+<p>Mr. Sandeep Sharma leads Sharma Fabricators in Jharudih, Baromuri, Dhanbad. We provide reliable uPVC, Aluminium, structural glazing, ACP, louvers and glass work for homes, offices, shops and commercial buildings.</p>
+<div class="contractor-details"><b>Mr. Sandeep Sharma</b><a href="tel:+919955744336">+91 99557 44336</a><a href="mailto:sandeepdhanbad83@gmail.com">sandeepdhanbad83@gmail.com</a></div>
+<a class="btn sm" href="/contact">Contact Us</a></div>
+</section>
+<h2>Our Services</h2><div class="grid">
+{% for n,d in services[:3] %}<div class="card"><img src="/static/img/demo.jpg" alt="{{ n }}" loading="lazy"><h3>{{ n }}</h3><p>{{ d }}</p></div>{% endfor %}</div>
+<p><a href="/services">See all services &rarr;</a></p>
+<h2>Featured Projects</h2><div class="grid">{% for p in projects %}<div class="card"><img src="{{ p.image }}" alt="{{ p.title }}" loading="lazy"><b>{{ p.title }}</b><br><span class="sub">{{ p.service }}</span></div>{% endfor %}</div>
+<h2>Why Choose Us</h2><div class="grid">
+<div class="card"><b>Own workshop</b><p>Welding, cutting, cleaning and grouping machines in-house.</p></div>
+<div class="card"><b>Material supplied by us</b><p>We currently provide complete fabrication work with material supplied by Sharma Fabricators.</p></div>
+<div class="card"><b>Clear pricing</b><p>Instant online estimate before you visit.</p></div>
+<div class="card"><b>Local and trusted</b><p>Serving Dhanbad, Jharkhand and nearby Bengal and Bihar.</p></div></div></div>
+<div class="wrap" style="text-align:center;padding-top:0"><h2>Visited us or worked with us?</h2><p>Your feedback helps local customers discover Sharma Fabricators.</p><a class="google-review-link" href="https://search.google.com/local/writereview?placeid=ChIJya3OMgCl9jkRxlBGUcLjJvw" target="_blank" rel="noopener noreferrer">Write a Google Review</a></div>
+<section class="hero cta-hero" style="padding:40px 16px"><h2 style="color:#fff">Have a project? Talk to us today.</h2><a class="btn" href="/contact">Send Enquiry</a></section>
+{% endblock %}
